@@ -10,6 +10,7 @@ import rateLimit from "express-rate-limit";
 import swaggerUi from "swagger-ui-express";
 import { swaggerSpace } from "./Utils/Swagger.js";
 import authRouter from "./Modules/Auth/Auth.js";
+import userRouter from "./Modules/User/User.js";
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -30,6 +31,7 @@ app.use(exportValidationData);
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpace));
 //Route
 app.use("/api/auth",authRouter)
+app.use("/api/users",userRouter)
 
 
 app.use((req, res, next) => {
