@@ -21,7 +21,7 @@ const userShema = new mongoose.Schema({
   } ,
   role:{
     type:String ,
-    enum:["user","admin"] ,
+    enum:["user","admin","superAdmin"] ,
     default:"user"
   }
 },{timestamps:true});
