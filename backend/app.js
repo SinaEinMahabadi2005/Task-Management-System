@@ -12,6 +12,7 @@ import { swaggerSpace } from "./Utils/Swagger.js";
 import authRouter from "./Modules/Auth/Auth.js";
 import userRouter from "./Modules/User/User.js";
 import teamRouter from "./Modules/Team/Team.js";
+import teamMemberRouter from "./Modules/TeamMember/TeamMember.js";
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -34,6 +35,7 @@ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpace));
 app.use("/api/auth",authRouter)
 app.use("/api/users",userRouter)
 app.use("/api/teams",teamRouter)
+app.use("/api/teamMembers",teamMemberRouter)
 
 
 app.use((req, res, next) => {

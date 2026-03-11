@@ -24,7 +24,7 @@ export const getOneTeamMember = catchAsync(async (req, res, next) => {
   return res.status(200).json(result);
 });
 
-export const updateTeam = catchAsync(async (req, res, next) => {
+export const updateTeamMember = catchAsync(async (req, res, next) => {
   const teamMember = await TeamMember.findByIdAndUpdate(req.params, req.body, {
     runValidators: true,
     new: true,
