@@ -1,5 +1,5 @@
 import ApiFeatures, { catchAsync, HandleERROR } from "vanta-api";
-import User from "./UserMd";
+import User from "./UserMd.js";
 import bcrypt from "bcryptjs";
 export const getAllUser = catchAsync(async (req, res, next) => {
   const feature = new ApiFeatures(User, req.query, req.role)
@@ -15,7 +15,7 @@ export const getAllUser = catchAsync(async (req, res, next) => {
 export const getOneUser = catchAsync(async (req, res, next) => {
   const feature = new ApiFeatures(User, req.query, req.role)
     .addManualFilters(
-      req.role == "admin" || req.role == "superAdmin"
+       req.role == "superAdmin"
         ? { _id: req.params.id }
         : { $and: [{ _id: req.params.id }, { _id: req.userId }] },
     )
