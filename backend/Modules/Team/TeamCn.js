@@ -1,5 +1,4 @@
 import ApiFeatures, { catchAsync, HandleERROR } from "vanta-api";
-
 import Team from "./TeamMd.js";
 export const getAllTeam = catchAsync(async (req, res, next) => {
   const feature = new ApiFeatures(Team, req.query, req.role)
