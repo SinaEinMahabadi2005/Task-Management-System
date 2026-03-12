@@ -13,6 +13,7 @@ import authRouter from "./Modules/Auth/Auth.js";
 import userRouter from "./Modules/User/User.js";
 import teamRouter from "./Modules/Team/Team.js";
 import teamMemberRouter from "./Modules/TeamMember/TeamMember.js";
+import TaskRouter from "./Modules/Task/Task.js";
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -36,6 +37,7 @@ app.use("/api/auth",authRouter)
 app.use("/api/users",userRouter)
 app.use("/api/teams",teamRouter)
 app.use("/api/teamMembers",teamMemberRouter)
+app.use("/api/tasks",TaskRouter)
 
 
 app.use((req, res, next) => {
