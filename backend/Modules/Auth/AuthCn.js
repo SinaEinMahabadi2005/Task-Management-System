@@ -1,5 +1,5 @@
 import { catchAsync, HandleERROR } from "vanta-api";
-import User from "../User/UserMd";
+import User from "../User/UserMd.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 export const register = catchAsync(async (req, res, next) => {
