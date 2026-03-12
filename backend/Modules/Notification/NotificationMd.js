@@ -15,7 +15,6 @@ const notificationSchema = new mongoose.Schema(
     message: {
       type: String,
       required: [true, "Message is required"],
-      trim: true,
     },
     isRead: {
       type: Boolean,

@@ -14,7 +14,9 @@ import userRouter from "./Modules/User/User.js";
 import teamRouter from "./Modules/Team/Team.js";
 import teamMemberRouter from "./Modules/TeamMember/TeamMember.js";
 import TaskRouter from "./Modules/Task/Task.js";
-
+import Task from "./Modules/Task/TaskMd.js";
+import cron from "node-cron"
+import NotificationRouter from "./Modules/Notification/Notification.js";
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 100,
@@ -32,12 +34,25 @@ app.use(limiter);
 app.use("/upload", express.static(`${__dirname}/Public`));
 app.use(exportValidationData);
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpace));
+cron.schedule('0 0 * * *', async () => {
+  const tasks = await Task.find({
+    dueDate: { $gte: new Date(), $lte: new Date(Date.now() + 24 * 60 * 60 * 1000) }
+  });
+  for(let task of tasks){
+     await Notification.create({
+      userId: task.assignedTo.userId, 
+      taskId: task._id,
+      message: "Task coming soon expired"
+    });
+  }
+});
 //Route
 app.use("/api/auth",authRouter)
 app.use("/api/users",userRouter)
 app.use("/api/teams",teamRouter)
 app.use("/api/teamMembers",teamMemberRouter)
 app.use("/api/tasks",TaskRouter)
+app.use("/api/notifications",NotificationRouter)
 
 
 app.use((req, res, next) => {

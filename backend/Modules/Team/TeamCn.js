@@ -46,7 +46,12 @@ export const updateTeam = catchAsync(async (req, res, next) => {
 });
 
 export const createTeam = catchAsync(async (req, res, next) => {
-  const team = await Team.create({ createdBy: req.userId, ...req.body });
+  const { file } = req;
+  const team = await Team.create({
+    createdBy: req.userId,
+    teamPicture: file.filename,
+    ...req.body,
+  });
   return res.status(200).json({
     success: true,
     message: "team create successfully",
