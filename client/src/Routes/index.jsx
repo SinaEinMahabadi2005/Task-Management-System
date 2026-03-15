@@ -5,13 +5,11 @@ import PublicLayout from "../Layout/Public";
 import Auth from "../Pages/Auth";
 import PrivateLayout from "../Layout/Private";
 import Profile from "../Pages/Profile";
-import WorkoutsList from "../Pages/WorkoutsList";
-import Exercises from "../Pages/Exercises";
-import ExerciseDetails from "../Pages/ExerciseDetails";
-import Reports from "../Pages/Reports";
-import CreateWorkout from "../Pages/CreateWorkout";
-import WorkoutDetails from "../Pages/WorkoutDetails";
-import EditWorkout from "../Pages/EditWorkout";
+import TeamsManagement from "../Pages/TeamsManagement";
+import TeamDetails from "../Pages/TeamDetails";
+import TasksManagement from "../Pages/TasksManagement";
+import TaskDetails from "../Pages/TaskDetails";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -37,37 +35,26 @@ const router = createBrowserRouter([
             path: "/profile",
             element: <Profile />,
           },
-          {
-            path: "/workoutlist",
-            element: <WorkoutsList />,
-          },
+         
         ],
       },
       {
-        path: "/exercises/:category/:musclegroup/:name",
-        element: <Exercises />,
-      },
-       {
-        path: "/create-workout",
-        element: <CreateWorkout />,
-      },
-       {
-        path: "/edit-workout/:id",
-        element: <EditWorkout />,
+        path: "/teams-management",
+        element: <TeamsManagement />,
       },
       {
-        path: "/workout-details/:id",
-        element: <WorkoutDetails />,
+        path: "/team-details/:id",
+        element: <TeamDetails />,
       },
       {
-        path: "/exercise-details/:id/:name",
-        element: <ExerciseDetails />,
+        path: "/tasks-management",
+        element: <TasksManagement />,
       },
-      //after this we can add more routes for products, cart, about, etc.
       {
-        path:"/reports",
-        element:<Reports />
-      }
+        path: "/task-details/:id",
+        element: <TaskDetails />,
+      },
+   
     ],
   },
 ]);
