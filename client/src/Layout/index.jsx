@@ -9,10 +9,9 @@ export default function Layout() {
   return (
     <>
       <Navbar />
-      <Box component={"main"} minHeight={"70vh"}>
+      <Box component={"main"} maxWidth={"80vw"} >
         <Outlet />
       </Box>
-      <Footer />
     </>
   );
 }

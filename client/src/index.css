@@ -1,1 +1,16 @@
 @import "tailwindcss";
+.notif{
+    color: white;
+    position: absolute;
+    top: 90%;
+    background-color: rgb(64, 219, 12);
+    padding: 12px;
+    border-radius: 20px;
+    box-shadow: 0 0 12px 12px rgba(3, 231, 11, 0.915);
+    font-weight: bold;
+    transition: all .5s;
+    opacity: 0;
+}
+.active{
+    opacity: 1;
+}
