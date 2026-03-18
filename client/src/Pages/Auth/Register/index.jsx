@@ -131,7 +131,27 @@ const notificationEl=document.querySelector(".notif")
           </div>
         </div>
       </div>
-      <div className="notif"> Well done Register Successfully Please Login </div>
+     <div className="fixed notif top-6 right-6 max-w-md w-full bg-gradient-to-r from-orange-500/20 to-orange-600/20 backdrop-blur-xl text-white rounded-xl shadow-2xl border border-orange-500/30 p-4 flex items-center justify-between animate-fade-in animate-duration-500 z-50">
+  <div className="flex items-center space-x-3">
+    <div className="bg-orange-500/30 rounded-full p-2">
+      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-orange-400" viewBox="0 0 20 20" fill="currentColor">
+        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414L8.586 12l-1.293 1.293a1 1 0 001.414 1.414L10 13.414l1.293 1.293a1 1 0 001.414-1.414L11.414 12l1.293-1.293z" clipRule="evenodd" />
+      </svg>
+    </div>
+    <span className="font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-300 to-orange-500">
+      Well done!
+    </span>
+    <span className="text-gray-200">Register Successfully. Please Login</span>
+  </div>
+  <button 
+    className="text-orange-300 hover:text-orange-200 transition-colors"
+    aria-label="Close notification"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+      <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+    </svg>
+  </button>
+</div> 
     </div>
   );
 }

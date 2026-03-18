@@ -8,7 +8,7 @@ const storage = multer.diskStorage({
   filename: (req, file, cb) => {
     cb(
       null,
-      `${file.filename}_${Date.now()}_${path.extname(file.originalname)}`
+      `${file.originalname}_${Date.now()}_${path.extname(file.originalname)}`
     );
   },
 });

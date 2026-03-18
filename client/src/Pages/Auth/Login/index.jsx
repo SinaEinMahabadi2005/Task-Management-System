@@ -6,12 +6,13 @@ export default function Login({ changeCurrentPage }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-const navigate=useNavigate()
+  const notificationEl = document.querySelector(".notif");
+  const navigate = useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
     setError("");
-    
+
     try {
       const res = await fetch("http://localhost:5000/api/auth/login", {
         method: "POST",
@@ -20,18 +21,25 @@ const navigate=useNavigate()
         },
         body: JSON.stringify({
           email,
-          password
-        })
+          password,
+        }),
       });
-      
+
       const data = await res.json();
-      
+
       if (data.success) {
         setEmail("");
         setPassword("");
-        localStorage.setItem("token",data.token)
-        localStorage.setItem("user",JSON.stringify(data.data));
-        navigate("/")
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.data));
+        notificationEl.classList.add("active");
+        setTimeout(() => {
+          notificationEl.classList.remove("active");
+        }, 3000);
+
+        setTimeout(() => {
+          navigate("/");
+        }, 5000);
       } else {
         setError(data.message || "Invalid email or password");
       }
@@ -49,14 +57,16 @@ const navigate=useNavigate()
           <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-orange-600 mb-2">
             Welcome Back
           </h2>
-          <p className="text-gray-300 mb-6">Sign in to your task management account</p>
-          
+          <p className="text-gray-300 mb-6">
+            Sign in to your task management account
+          </p>
+
           {error && (
             <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm">
               {error}
             </div>
           )}
-          
+
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <input
@@ -68,7 +78,7 @@ const navigate=useNavigate()
                 required
               />
             </div>
-            
+
             <div>
               <input
                 type="password"
@@ -80,7 +90,7 @@ const navigate=useNavigate()
                 minLength={6}
               />
             </div>
-            
+
             <button
               type="submit"
               disabled={isLoading}
@@ -96,11 +106,11 @@ const navigate=useNavigate()
               )}
             </button>
           </form>
-          
+
           <div className="mt-6 text-center">
             <p className="text-gray-400 text-sm">
               Don't have an account?{" "}
-              <button 
+              <button
                 onClick={changeCurrentPage}
                 className="text-orange-400 hover:text-orange-300 font-medium transition-colors duration-300"
               >
@@ -110,6 +120,29 @@ const navigate=useNavigate()
           </div>
         </div>
       </div>
+      <div className="fixed notif top-6 right-6 max-w-md w-full bg-gradient-to-r from-orange-500/25 to-orange-600/30 backdrop-blur-xl text-white rounded-xl shadow-2xl border border-orange-500/40 p-4 flex items-center justify-between animate-fade-in animate-duration-500 z-50">
+  <div className="flex items-center space-x-3">
+    <div className="bg-orange-500/40 rounded-full p-2">
+      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-orange-300" viewBox="0 0 20 20" fill="currentColor">
+        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414L8.586 12l-1.293 1.293a1 1 0 001.414 1.414L10 13.414l1.293 1.293a1 1 0 001.414-1.414L11.414 12l1.293-1.293z" clipRule="evenodd" />
+      </svg>
+    </div>
+    <div>
+      <span className="font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-300 to-orange-500 text-lg">
+        Login Successfully
+      </span>
+      <span className="text-orange-200 text-sm block mt-0.5">Welcome back to your dashboard</span>
+    </div>
+  </div>
+  <button 
+    className="text-orange-300 hover:text-orange-200 transition-colors transform hover:rotate-90"
+    aria-label="Close notification"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+      <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+    </svg>
+  </button>
+</div>
     </div>
   );
 }

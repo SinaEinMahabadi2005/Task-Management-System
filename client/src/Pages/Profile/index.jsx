@@ -13,7 +13,7 @@ export default function Profile() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black to-gray-900 p-4 md:p-8">
+    <div className="min-h-screen bg-gradient-to-br from-black to-black p-4 md:p-8">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-orange-600 mb-4">
@@ -24,7 +24,7 @@ export default function Profile() {
           </p>
         </div>
 
-        <div className="bg-gradient-to-br from-gray-800/50 to-gray-900/30 backdrop-blur-xl rounded-3xl border border-orange-500/20 overflow-hidden shadow-2xl">
+        <div className="bg-gradient-to-br from-black to-black backdrop-blur-xl rounded-3xl border border-orange-500/20 overflow-hidden shadow-2xl">
           {/* Profile Header */}
           <div className="p-8 text-center border-b border-orange-500/20">
             <div className="relative inline-block">
@@ -34,14 +34,14 @@ export default function Profile() {
               <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-orange-600">
                 {user?.name || 'User'}
               </h2>
-              <p className="text-gray-300 mt-2">{user?.email || 'user@example.com'}</p>
+              <p className="text-gray-300 mt-2 ">{user?.email || 'user@example.com'}</p>
             </div>
           </div>
 
           {/* Profile Content */}
           <div className="p-8 space-y-6">
             {/* Role Section */}
-            <div className="bg-gray-700/30 rounded-2xl p-5 border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
+            <div className="bg-black rounded-2xl p-5 border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
                   <span className="text-2xl mr-3">👤</span>
@@ -64,7 +64,7 @@ export default function Profile() {
 
             {/* Account Details */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-gray-700/30 rounded-2xl p-5 border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
+              <div className="bg-black rounded-2xl p-5 border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
                 <div className="flex items-center mb-3">
                   <span className="text-2xl mr-3">📅</span>
                   <h3 className="text-xl font-bold text-orange-400">Account Created</h3>
@@ -74,7 +74,7 @@ export default function Profile() {
                 </p>
               </div>
               
-              <div className="bg-gray-700/30 rounded-2xl p-5 border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
+              <div className="bg-black rounded-2xl p-5 border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
                 <div className="flex items-center mb-3">
                   <span className="text-2xl mr-3">🔄</span>
                   <h3 className="text-xl font-bold text-orange-400">Last Updated</h3>
@@ -86,7 +86,7 @@ export default function Profile() {
             </div>
 
             {/* Activity Section */}
-            <div className="bg-gray-700/30 rounded-2xl p-5 border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
+            <div className="bg-black rounded-2xl p-5 border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
               <div className="flex items-center mb-3">
                 <span className="text-2xl mr-3">📊</span>
                 <h3 className="text-xl font-bold text-orange-400">Recent Activity</h3>

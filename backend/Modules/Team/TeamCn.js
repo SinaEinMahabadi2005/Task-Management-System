@@ -2,7 +2,7 @@ import ApiFeatures, { catchAsync, HandleERROR } from "vanta-api";
 import Team from "./TeamMd.js";
 export const getAllTeam = catchAsync(async (req, res, next) => {
   const feature = new ApiFeatures(Team, req.query, req.role)
-    .addManualFilters(req.role == "superAdmin" ? {} : { createdBy: req.userId })
+    .addManualFilters(req.role == "superAdmin" || req.role=="admin" ? {} : { createdBy: req.userId })
     .filter()
     .sort()
     .limitFields()
@@ -47,9 +47,10 @@ export const updateTeam = catchAsync(async (req, res, next) => {
 
 export const createTeam = catchAsync(async (req, res, next) => {
   const { file } = req;
+  console.log(file)
   const team = await Team.create({
     createdBy: req.userId,
-    teamPicture: file.filename,
+    teamProfile: file.filename,
     ...req.body,
   });
   return res.status(200).json({

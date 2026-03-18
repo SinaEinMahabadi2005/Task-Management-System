@@ -4,7 +4,7 @@ import isAdmin from "../../Middlewares/isAdmin.js";
 import isLogin from "../../Middlewares/isLogin.js";
 import upload from "../../Utils/uploadFile.js";
 const teamRouter = Router();
-teamRouter.route("/").get(getAllTeam).post(isAdmin,upload.single("file"), createTeam);
+teamRouter.route("/").get(getAllTeam).post(isLogin,upload.single("file"), createTeam);
 teamRouter
   .route("/:id")
   .get(isLogin, getOneTeam)
