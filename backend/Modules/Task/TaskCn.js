@@ -38,18 +38,18 @@ export const updateTask = catchAsync(async (req, res, next) => {
 });
 
 export const createTask = catchAsync(async (req, res, next) => {
-  const Task = await Task.create(req.body);
+  const task = await Task.create(req.body);
   return res.status(200).json({
     success: true,
     message: "Task create successfully",
-    data: Task,
+    data: task,
   });
 });
 export const removeTask = catchAsync(async (req, res, next) => {
-  const Task = await Team.findByIdAndDelete(req.params.id);
+  const task = await Task.findByIdAndDelete(req.params.id);
   return res.status(200).json({
     success: true,
     message: "delete Task successfully",
-    data: Task,
+    data: task,
   });
 });

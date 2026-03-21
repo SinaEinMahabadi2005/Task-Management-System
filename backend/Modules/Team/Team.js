@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createTeam, getAllTeam, getOneTeam, removeTeam } from "./TeamCn.js";
+import { createTeam, getAllTeam, getOneTeam, removeTeam, updateTeam } from "./TeamCn.js";
 import isAdmin from "../../Middlewares/isAdmin.js";
 import isLogin from "../../Middlewares/isLogin.js";
 import upload from "../../Utils/uploadFile.js";
@@ -8,6 +8,6 @@ teamRouter.route("/").get(getAllTeam).post(isLogin,upload.single("file"), create
 teamRouter
   .route("/:id")
   .get(isLogin, getOneTeam)
-  .patch(isLogin, createTeam)
+  .patch(isLogin,upload.single("file"), updateTeam)
   .delete(isLogin, removeTeam);
 export default teamRouter

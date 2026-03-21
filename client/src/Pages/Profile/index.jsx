@@ -28,7 +28,7 @@ export default function Profile() {
           {/* Profile Header */}
           <div className="p-8 text-center border-b border-orange-500/20">
             <div className="relative inline-block">
-              <div className="w-32 h-32 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center mb-6 border-4 border-gray-800 shadow-xl">
+              <div className="w-32 h-32 rounded-full translate-x-6 bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center mb-6 border-4 border-gray-800 shadow-xl">
                 <span className="text-white text-4xl font-bold">{user?.name?.charAt(0) || 'U'}</span>
               </div>
               <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-orange-600">

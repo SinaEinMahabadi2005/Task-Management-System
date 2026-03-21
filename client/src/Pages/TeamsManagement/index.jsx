@@ -72,43 +72,48 @@ export default function TeamsManagement() {
   }, [token]);
 
   const items = teams.map((team) => (
-    <div 
-      key={team._id}
-      className="bg-gradient-to-br from-black to-black backdrop-blur-xl rounded-2xl border border-orange-500/20 overflow-hidden shadow-lg hover:shadow-orange-500/30 transition-all duration-500 transform hover:scale-102"
-    >
-      <div className="relative">
-        <img 
-          src={`${import.meta.env.VITE_FILE_URL}${team.teamProfile}`} 
-          alt={team.name}
-          className="w-full h-48 object-cover rounded-t-xl"
-        />
-        <div className="absolute top-4 right-4 bg-orange-500/80 text-white px-3 py-1 rounded-full text-sm font-bold shadow-md">
-          {team.membersCount} Members
+   <div 
+  key={team._id}
+  className="bg-gradient-to-br from-black to-black backdrop-blur-xl rounded-2xl border border-orange-500/20 overflow-hidden shadow-lg hover:shadow-orange-500/30 transition-all duration-500 transform hover:scale-102"
+>
+  <div className="relative">
+    <img 
+      src={`${import.meta.env.VITE_FILE_URL}${team.teamProfile}`} 
+      alt={team.name}
+      className="w-full h-48 object-cover rounded-t-xl"
+    />
+    <div className="absolute top-4 right-4 bg-orange-500/80 text-white px-3 py-1 rounded-full text-sm font-bold shadow-md">
+      {team.membersCount} Members
+    </div>
+  </div>
+  
+  <div className="p-5">
+    <h3 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-orange-600 mb-2">
+      {team.name}
+    </h3>
+    <p className="text-gray-300 mb-3 line-clamp-2">{team.description}</p>
+    
+    <div className="flex items-center justify-between">
+      <div className="flex items-center">
+        <div className="w-8 h-8 rounded-full bg-orange-500/20 flex items-center justify-center mr-2">
+          <span className="text-orange-400 font-bold">{team.createdBy.name.charAt(0)}</span>
         </div>
+        <span className="text-gray-300 text-sm">{team.createdBy.name}</span>
       </div>
-      
-      <div className="p-5">
-        <h3 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-orange-600 mb-2">
-          {team.name}
-        </h3>
-        <p className="text-gray-300 mb-3 line-clamp-2">{team.description}</p>
-        
-        <div className="flex items-center justify-between">
-          <div className="flex items-center">
-            <div className="w-8 h-8 rounded-full bg-orange-500/20 flex items-center justify-center mr-2">
-              <span className="text-orange-400 font-bold">{team.createdBy.name.charAt(0)}</span>
-            </div>
-            <span className="text-gray-300 text-sm">{team.createdBy.name}</span>
-          </div>
-          <button className="text-orange-400 hover:text-orange-300 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-              <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
-              <path d="M3.455 2.555a2 2 0 012.829 0L10 8.182l4.715-5.657a2 2 0 012.829 0l1.415 1.415a2 2 0 010 2.829L11.818 10l5.657 4.715a2 2 0 010 2.829l-1.415 1.415a2 2 0 01-2.829 0L10 11.818l-4.715 5.657a2 2 0 01-2.829 0L1.036 12.829a2 2 0 010-2.829L3.455 2.555z" />
-            </svg>
-          </button>
-        </div>
+      <div className="flex space-x-2">
+        <button className="text-orange-400 hover:text-orange-300 transition-colors font-medium text-sm px-3 py-1 rounded-md bg-orange-500/10">
+          Details
+        </button>
+        <button onClick={()=>navigate(`/team-edit/${team._id}`)} className="text-orange-400 cursor-pointer hover:text-orange-300 transition-colors font-medium text-sm px-3 py-1 rounded-md bg-orange-500/10">
+          Edit Team
+        </button>
+        <button onClick={()=>navigate(`/team-add/${team._id}`)} className="text-orange-400 cursor-pointer hover:text-orange-300 transition-colors font-medium text-sm px-3 py-1 rounded-md bg-orange-500/10">
+          Add task
+        </button>
       </div>
     </div>
+  </div>
+</div>
   ));
 
   return (

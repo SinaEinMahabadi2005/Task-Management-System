@@ -50,7 +50,7 @@ cron.schedule('0 0 * * *', async () => {
 app.use("/api/auth",authRouter)
 app.use("/api/users",userRouter)
 app.use("/api/teams",teamRouter)
-app.use("/api/teamMembers",teamMemberRouter)
+app.use("/api/team-members",teamMemberRouter)
 app.use("/api/tasks",TaskRouter)
 app.use("/api/notifications",NotificationRouter)
 

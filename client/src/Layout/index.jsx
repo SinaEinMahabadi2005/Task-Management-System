@@ -8,10 +8,12 @@ import { Box } from "@mui/material";
 export default function Layout() {
   return (
     <>
+   
       <Navbar />
-      <Box component={"main"} maxWidth={"80vw"} >
+      <Box component={"main"} maxWidth={"80vw"}  >
         <Outlet />
       </Box>
+       <Footer/>
     </>
   );
 }

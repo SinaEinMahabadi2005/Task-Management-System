@@ -5,7 +5,7 @@ export const getAllUser = catchAsync(async (req, res, next) => {
   const feature = new ApiFeatures(User, req.query, req.role)
     .filter()
     .sort()
-    .limitFields()
+    .limitFields("name")
     .paginate()
     .populate();
   const result = await feature.execute();

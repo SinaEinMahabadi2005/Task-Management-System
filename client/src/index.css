@@ -2,6 +2,18 @@
 .notif{
     transition: all .5s;
     opacity: 0;
+    position: absolute;
+    top: 5%;
+    left: 1%;
+    z-index: 1000;
+}
+.notifDel{
+    transition: all .5s;
+    opacity: 0;
+    position: absolute;
+    top: 5%;
+    left: 1%;
+    z-index: 1000;
 }
 .active{
     opacity: 1;

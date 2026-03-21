@@ -10,6 +10,8 @@ import TeamDetails from "../Pages/TeamDetails";
 import TasksManagement from "../Pages/TasksManagement";
 import TaskDetails from "../Pages/TaskDetails";
 import TeamsManagementCreate from "../Pages/TeamsManagementCreate";
+import TeamsManagementEdit from "../Pages/TeamsManagementEdit";
+import TeamManagementAddMember from "../Pages/TeamManagementAddMember";
 
 const router = createBrowserRouter([
   {
@@ -58,6 +60,14 @@ const router = createBrowserRouter([
       {
         path: "/team-create",
         element: <TeamsManagementCreate />,
+      },
+      {
+        path: "/team-edit/:id",
+        element: <TeamsManagementEdit />,
+      },
+      {
+        path: "/team-add/:id",
+        element: <TeamManagementAddMember />,
       },
    
     ],
