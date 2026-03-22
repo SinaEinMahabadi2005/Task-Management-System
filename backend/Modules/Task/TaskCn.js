@@ -25,7 +25,7 @@ export const getOneTask = catchAsync(async (req, res, next) => {
 });
 
 export const updateTask = catchAsync(async (req, res, next) => {
-  const Task = await Task.findByIdAndUpdate(req.params, req.body, {
+  const task = await Task.findByIdAndUpdate(req.params.id, req.body, {
     runValidators: true,
     new: true,
   });
@@ -33,7 +33,7 @@ export const updateTask = catchAsync(async (req, res, next) => {
   return res.status(200).json({
     success: true,
     message: "update Task successfully",
-    data: Task,
+    data: task,
   });
 });
 
