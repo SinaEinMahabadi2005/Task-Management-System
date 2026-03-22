@@ -30,7 +30,7 @@ export const __dirname = path.dirname(__filename);
 app.use(express.json());
 app.use(morgan("dev"));
 app.use(cors());
-app.use(limiter);
+// app.use(limiter);
 app.use("/upload", express.static(`${__dirname}/Public`));
 app.use(exportValidationData);
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpace));

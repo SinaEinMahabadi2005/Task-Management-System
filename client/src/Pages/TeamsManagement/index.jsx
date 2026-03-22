@@ -101,7 +101,7 @@ export default function TeamsManagement() {
         <span className="text-gray-300 text-sm">{team.createdBy.name}</span>
       </div>
       <div className="flex space-x-2">
-        <button className="text-orange-400 hover:text-orange-300 transition-colors font-medium text-sm px-3 py-1 rounded-md bg-orange-500/10">
+        <button onClick={()=>navigate(`/team-details/${team._id}`)}  className="text-orange-400 cursor-pointer hover:text-orange-300 transition-colors font-medium text-sm px-3 py-1 rounded-md bg-orange-500/10">
           Details
         </button>
         <button onClick={()=>navigate(`/team-edit/${team._id}`)} className="text-orange-400 cursor-pointer hover:text-orange-300 transition-colors font-medium text-sm px-3 py-1 rounded-md bg-orange-500/10">
