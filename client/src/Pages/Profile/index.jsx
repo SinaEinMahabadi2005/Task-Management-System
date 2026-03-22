@@ -1,34 +1,34 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 
 export default function Profile() {
   const main = JSON.parse(localStorage.getItem("user"));
-  const [user,setUser]=useState()
-  useEffect(()=>{
+  const [user, setUser] = useState();
+  useEffect(() => {
     (async () => {
       try {
-        const res=await fetch(`http://localhost:5000/api/users/${main._id}`,{
-          method:"GET" ,
-          headers:{
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${localStorage.getItem("token")}`,
-          }
-        })
-        const data=await res.json()
-        if(data.success){
-          console.log(data)
-         setUser(data.data[0])
+        const res = await fetch(`http://localhost:5000/api/users/${main._id}`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        });
+        const data = await res.json();
+        if (data.success) {
+          console.log(data);
+          setUser(data.data[0]);
         }
       } catch (error) {
-        console.log(error)
+        console.log(error);
       }
-    })()
-  },[])
+    })();
+  }, []);
   // Format dates for better display
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
+    return new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
     });
   };
 
@@ -48,13 +48,25 @@ export default function Profile() {
           {/* Profile Header */}
           <div className="p-8 text-center border-b border-orange-500/20">
             <div className="relative inline-block">
-              <div className="w-32 h-32 rounded-full translate-x-6 bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center mb-6 border-4 border-gray-800 shadow-xl">
-                <span className="text-white text-4xl font-bold">{user?.name?.charAt(0) || 'U'}</span>
-              </div>
+              {user?.profilePic ? (
+                <img
+                  src={`${import.meta.env.VITE_FILE_URL}${user.profilePic}`}
+                  alt={user.name}
+                  className="w-32 h-32 rounded-full translate-x-6"
+                />
+              ) : (
+                <div className="w-32 h-32 rounded-full translate-x-6 bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center mb-6 border-4 border-gray-800 shadow-xl">
+                  <span className="text-white text-4xl font-bold">
+                    {user?.name?.charAt(0) || "U"}
+                  </span>
+                </div>
+              )}
               <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-orange-600">
-                {user?.name || 'User'}
+                {user?.name || "User"}
               </h2>
-              <p className="text-gray-300 mt-2 ">{user?.email || 'user@example.com'}</p>
+              <p className="text-gray-300 mt-2 ">
+                {user?.email || "user@example.com"}
+              </p>
             </div>
           </div>
 
@@ -67,18 +79,20 @@ export default function Profile() {
                   <span className="text-2xl mr-3">👤</span>
                   <h3 className="text-xl font-bold text-orange-400">Role</h3>
                 </div>
-                <span className={`px-4 py-2 rounded-full text-sm font-medium ${
-                  user?.role === 'admin' 
-                    ? 'bg-orange-500/20 text-orange-300' 
-                    : 'bg-gray-500/20 text-gray-300'
-                }`}>
-                  {user?.role || 'User'}
+                <span
+                  className={`px-4 py-2 rounded-full text-sm font-medium ${
+                    user?.role === "admin"
+                      ? "bg-orange-500/20 text-orange-300"
+                      : "bg-gray-500/20 text-gray-300"
+                  }`}
+                >
+                  {user?.role || "User"}
                 </span>
               </div>
               <p className="mt-2 text-gray-300">
-                {user?.role === 'admin' 
-                  ? 'Administrator with full system access' 
-                  : 'Standard user with task management permissions'}
+                {user?.role === "admin"
+                  ? "Administrator with full system access"
+                  : "Standard user with task management permissions"}
               </p>
             </div>
 
@@ -87,20 +101,24 @@ export default function Profile() {
               <div className="bg-black rounded-2xl p-5 border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
                 <div className="flex items-center mb-3">
                   <span className="text-2xl mr-3">📅</span>
-                  <h3 className="text-xl font-bold text-orange-400">Account Created</h3>
+                  <h3 className="text-xl font-bold text-orange-400">
+                    Account Created
+                  </h3>
                 </div>
                 <p className="text-gray-300 text-lg">
-                  {user?.createdAt ? formatDate(user.createdAt) : 'N/A'}
+                  {user?.createdAt ? formatDate(user.createdAt) : "N/A"}
                 </p>
               </div>
-              
+
               <div className="bg-black rounded-2xl p-5 border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
                 <div className="flex items-center mb-3">
                   <span className="text-2xl mr-3">🔄</span>
-                  <h3 className="text-xl font-bold text-orange-400">Last Updated</h3>
+                  <h3 className="text-xl font-bold text-orange-400">
+                    Last Updated
+                  </h3>
                 </div>
                 <p className="text-gray-300 text-lg">
-                  {user?.updatedAt ? formatDate(user.updatedAt) : 'N/A'}
+                  {user?.updatedAt ? formatDate(user.updatedAt) : "N/A"}
                 </p>
               </div>
             </div>
@@ -109,7 +127,9 @@ export default function Profile() {
             <div className="bg-black rounded-2xl p-5 border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
               <div className="flex items-center mb-3">
                 <span className="text-2xl mr-3">📊</span>
-                <h3 className="text-xl font-bold text-orange-400">Recent Activity</h3>
+                <h3 className="text-xl font-bold text-orange-400">
+                  Recent Activity
+                </h3>
               </div>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
@@ -121,7 +141,9 @@ export default function Profile() {
                   <span className="text-orange-400 text-sm">Yesterday</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-300">Viewed analytics dashboard</span>
+                  <span className="text-gray-300">
+                    Viewed analytics dashboard
+                  </span>
                   <span className="text-orange-400 text-sm">3 days ago</span>
                 </div>
               </div>
