@@ -14,11 +14,7 @@ export const getAllUser = catchAsync(async (req, res, next) => {
 
 export const getOneUser = catchAsync(async (req, res, next) => {
   const feature = new ApiFeatures(User, req.query, req.role)
-    .addManualFilters(
-       req.role == "superAdmin"
-        ? { _id: req.params.id }
-        : { $and: [{ _id: req.params.id }, { _id: req.userId }] },
-    )
+    .addManualFilters({ _id: req.params.id, _id: req.userId })
     .filter()
     .sort()
     .limitFields()
@@ -70,7 +66,7 @@ export const changePassword = catchAsync(async (req, res, next) => {
     return next(new HandleERROR("old password incorrect", 400));
   }
   user.password = newPassword;
-  await user.save()
+  await user.save();
   return res.status(200).json({
     success: true,
     message: "change password successfully",

@@ -1,8 +1,28 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 export default function Profile() {
-  const user = JSON.parse(localStorage.getItem("user"));
-  
+  const main = JSON.parse(localStorage.getItem("user"));
+  const [user,setUser]=useState()
+  useEffect(()=>{
+    (async () => {
+      try {
+        const res=await fetch(`http://localhost:5000/api/users/${main._id}`,{
+          method:"GET" ,
+          headers:{
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+          }
+        })
+        const data=await res.json()
+        if(data.success){
+          console.log(data)
+         setUser(data.data[0])
+        }
+      } catch (error) {
+        console.log(error)
+      }
+    })()
+  },[])
   // Format dates for better display
   const formatDate = (dateString) => {
     return new Date(dateString).toLocaleDateString('en-US', {
