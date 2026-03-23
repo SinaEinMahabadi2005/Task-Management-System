@@ -7,7 +7,7 @@ export default function Navbar() {
         Task Management System
       </h1>
       
-      <div className="w-full max-w-[240px]">
+      <div className="w-full max-w-[240px] ">
         <hr className="w-full border-orange-500/30 border-t-2 mb-6" />
       </div>
 

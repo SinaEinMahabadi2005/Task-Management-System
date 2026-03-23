@@ -1,18 +1,52 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("tasks");
-  const [tasks, setTasks] = useState([
-    { id: 1, title: "Design UI for Task Management", status: "In Progress", due: "2026-03-25" },
-    { id: 2, title: "Implement API Endpoints", status: "Pending", due: "2026-03-20" },
-    { id: 3, title: "Write Documentation", status: "Completed", due: "2026-03-18" },
-    { id: 4, title: "Test Authentication Flow", status: "In Progress", due: "2026-03-22" }
-  ]);
+  const navigate = useNavigate();
+  const id = JSON.parse(localStorage.getItem("user"))._id;
 
+  const [tasks, setTasks] = useState([]);
+  const [task, setTask] = useState([]);
+  const [team, setTeam] = useState([]);
+  const [user, setUser] = useState([]);
+  useEffect(() => {
+    (async () => {
+      const res = await fetch("http://localhost:5000/api/tasks");
+      const data = await res.json();
+      setTask(data);
+      const resOne = await fetch("http://localhost:5000/api/teams", {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      });
+      const dataOne = await resOne.json();
+     
+      setTeam(dataOne.data);
+      const resTwo = await fetch("http://localhost:5000/api/users");
+      const dataTwo = await resTwo.json();
+      setUser(dataTwo);
+      const resThree = await fetch(
+        `http://localhost:5000/api/tasks?assignedTo=${id}`,
+      );
+      const dataThree = await resThree.json();
+
+      if (dataThree.success) {
+        setTasks(dataThree.data);
+        console.log(dataThree.data);
+      }
+    })();
+  }, []);
   const stats = [
-    { title: "Tasks", value: "42", icon: "📋", color: "orange-400" },
-    { title: "Teams", value: "7", icon: "👥", color: "orange-500" },
-    { title: "Active Users", value: "142", icon: "👤", color: "orange-600" }
+    { title: "Tasks", value: task?.count, icon: "📋", color: "orange-400" },
+    { title: "Teams", value: team?.length, icon: "👥", color: "orange-500" },
+    {
+      title: "Active Users",
+      value: user?.count,
+      icon: "👤",
+      color: "orange-600",
+    },
   ];
 
   const features = [
@@ -20,39 +54,27 @@ export default function Home() {
       title: "Task Management",
       description: "Create, assign, and track tasks with intuitive workflows",
       icon: "📋",
-      color: "text-orange-400"
+      color: "text-orange-400",
     },
     {
       title: "Team Collaboration",
       description: "Real-time communication and file sharing within teams",
       icon: "👥",
-      color: "text-orange-500"
+      color: "text-orange-500",
     },
     {
       title: "Advanced Analytics",
       description: "Track productivity and get actionable insights",
       icon: "📊",
-      color: "text-orange-600"
+      color: "text-orange-600",
     },
     {
       title: "Secure & Reliable",
       description: "Enterprise-grade security with 99.9% uptime",
       icon: "🔒",
-      color: "text-orange-400"
-    }
+      color: "text-orange-400",
+    },
   ];
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setTasks([
-        ...tasks,
-        { id: 5, title: "Optimize Database Queries", status: "Pending", due: "2026-03-30" }
-      ]);
-    }, 1500);
-    
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-black to-black p-4 md:p-8">
       <div className="max-w-7xl mx-auto">
@@ -62,10 +84,15 @@ export default function Home() {
             Task Management System
           </h1>
           <p className="text-gray-300 text-lg max-w-3xl mx-auto mb-8">
-            The most intuitive and powerful task management platform designed for teams that want to get things done faster, smarter, and together.
+            The most intuitive and powerful task management platform designed
+            for teams that want to get things done faster, smarter, and
+            together.
           </p>
           <div className="flex justify-center space-x-4">
-            <button className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-3 rounded-xl font-bold hover:from-orange-600 hover:to-orange-700 transition-all duration-300 shadow-orange-500/30">
+            <button
+              onClick={() => navigate("/teams-management")}
+              className="bg-gradient-to-r cursor-pointer from-orange-500 to-orange-600 text-white px-6 py-3 rounded-xl font-bold hover:from-orange-600 hover:to-orange-700 transition-all duration-300 shadow-orange-500/30"
+            >
               Get Started
             </button>
             <button className="bg-transparent border-2 border-orange-500 text-orange-400 px-6 py-3 rounded-xl font-bold hover:bg-orange-500/10 transition-all duration-300">
@@ -81,14 +108,16 @@ export default function Home() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {features.map((feature, index) => (
-              <div 
+              <div
                 key={index}
                 className="bg-gradient-to-br from-black to-black backdrop-blur-sm p-6 rounded-2xl border border-orange-500/20 hover:border-orange-500/50 transition-all duration-500 transform hover:scale-103"
               >
                 <div className={`text-4xl mb-4 ${feature.color}`}>
                   {feature.icon}
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">{feature.title}</h3>
+                <h3 className="text-xl font-bold text-white mb-2">
+                  {feature.title}
+                </h3>
                 <p className="text-gray-300">{feature.description}</p>
               </div>
             ))}
@@ -98,17 +127,19 @@ export default function Home() {
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {stats.map((stat, index) => (
-            <div 
+            <div
               key={index}
               className="bg-gradient-to-br from-black to-black backdrop-blur-sm p-6 rounded-2xl border border-orange-500/20 hover:border-orange-500/50 transition-all duration-500 transform hover:scale-103"
             >
               <div className="flex items-center justify-between">
-                <div className={`text-3xl ${stat.color}`}>
-                  {stat.icon}
+                <div className={`text-3xl ${stat.color}`}>{stat.icon}</div>
+                <div className="text-3xl font-bold text-orange-400">
+                  {stat.value}
                 </div>
-                <div className="text-3xl font-bold text-orange-400">{stat.value}</div>
               </div>
-              <h3 className="mt-4 text-xl font-semibold text-gray-200">{stat.title}</h3>
+              <h3 className="mt-4 text-xl font-semibold text-gray-200">
+                {stat.title}
+              </h3>
             </div>
           ))}
         </div>
@@ -116,7 +147,7 @@ export default function Home() {
         {/* Navigation Tabs */}
         <div className="flex justify-center mb-12">
           <div className="bg-black backdrop-blur-sm rounded-full p-1 border border-orange-500/20">
-            {["tasks", "teams", "analytics"].map((tab) => (
+            {["tasks", "teams"].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
@@ -138,36 +169,52 @@ export default function Home() {
           {activeTab === "tasks" && (
             <div className="p-6">
               <div className="flex justify-between items-center mb-6">
-                <h2 className="text-2xl font-bold text-orange-400">Active Tasks</h2>
-                <button className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-4 py-2 rounded-lg font-medium hover:from-orange-600 hover:to-orange-700 transition-all duration-300">
+                <h2 className="text-2xl font-bold text-orange-400">
+                  Active Tasks
+                </h2>
+                <button
+                  onClick={() => navigate("/teams-management")}
+                  className="bg-gradient-to-r cursor-pointer from-orange-500 to-orange-600 text-white px-4 py-2 rounded-lg font-medium hover:from-orange-600 hover:to-orange-700 transition-all duration-300"
+                >
                   + New Task
                 </button>
               </div>
-              
+
               <div className="space-y-4">
                 {tasks.map((task) => (
-                  <div 
-                    key={task.id}
+                  <div
+                    key={task._id}
                     className="flex items-center justify-between p-4 bg-gray-700/30 rounded-xl border border-black hover:border-orange-500/50 transition-all duration-300"
                   >
                     <div>
                       <h3 className="font-bold text-white">{task.title}</h3>
                       <p className="text-gray-300 text-sm">
-                        Due: {new Date(task.due).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                        Due:{" "}
+                        {new Date(task.dueDate).toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                        })}
                       </p>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                        task.status === "Completed" 
-                          ? "bg-orange-500/20 text-orange-300" 
-                          : task.status === "In Progress" 
-                          ? "bg-orange-400/20 text-orange-300" 
-                          : "bg-orange-600/20 text-orange-300"
-                      }`}>
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs font-medium ${
+                          task.status === "completed"
+                            ? "bg-green-500/20 text-orange-300"
+                            : task.status === "inProgress"
+                              ? "bg-orange-400/20 text-orange-300"
+                              : "bg-orange-600/20 text-orange-300"
+                        }`}
+                      >
                         {task.status}
                       </span>
                       <button className="text-gray-400 hover:text-orange-400 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-5 w-5"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
                           <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
                           <path d="M3.455 2.555a2 2 0 012.829 0L10 8.182l4.715-5.657a2 2 0 012.829 0l1.415 1.415a2 2 0 010 2.829L11.818 10l5.657 4.715a2 2 0 010 2.829l-1.415 1.415a2 2 0 01-2.829 0L10 11.818l-4.715 5.657a2 2 0 01-2.829 0L1.036 12.829a2 2 0 010-2.829L3.455 2.555z" />
                         </svg>
@@ -183,61 +230,48 @@ export default function Home() {
           {activeTab === "teams" && (
             <div className="p-6">
               <div className="flex justify-between items-center mb-6">
-                <h2 className="text-2xl font-bold text-orange-400">Your Teams</h2>
-                <button className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-4 py-2 rounded-lg font-medium hover:from-orange-600 hover:to-orange-700 transition-all duration-300">
+                <h2 className="text-2xl font-bold text-orange-400">
+                  Your Teams
+                </h2>
+                <button   onClick={() => navigate("/teams-management")} className="bg-gradient-to-r cursor-pointer from-orange-500 to-orange-600 text-white px-4 py-2 rounded-lg font-medium hover:from-orange-600 hover:to-orange-700 transition-all duration-300">
                   + New Team
                 </button>
               </div>
-              
+
               <div className="space-y-4">
-                <div className="flex items-center p-4 bg-gray-700/30 rounded-xl border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
-                  <div className="bg-orange-500/20 text-orange-400 rounded-full p-3 mr-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                    </svg>
-                  </div>
+                {/*  */}
+               {team?.map((item)=>(
+                 <div className="flex items-center p-4 bg-gray-700/30 rounded-xl border border-gray-600 hover:border-orange-500/50 transition-all duration-300">
+                 <img src={`${import.meta.env.VITE_FILE_URL}${item?.teamProfile}`} className="rounded-full h-[80px] w-[80px] p-3 mr-4" alt="" />
                   <div>
-                    <h3 className="font-bold text-white">Product Team</h3>
+                    <h3 className="font-bold text-white">{item?.name}</h3>
                     <p className="text-gray-300 text-sm">5 members • Active</p>
                   </div>
                   <div className="ml-auto flex items-center space-x-2">
-                    <span className="bg-orange-500/20 text-orange-300 px-2 py-1 rounded text-xs">Active</span>
+                    <span className="bg-orange-500/20 text-orange-300 px-2 py-1 rounded text-xs">
+                      Active
+                    </span>
                     <button className="text-gray-400 hover:text-orange-400 transition-colors">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-5 w-5"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                      >
                         <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
                         <path d="M3.455 2.555a2 2 0 012.829 0L10 8.182l4.715-5.657a2 2 0 012.829 0l1.415 1.415a2 2 0 010 2.829L11.818 10l5.657 4.715a2 2 0 010 2.829l-1.415 1.415a2 2 0 01-2.829 0L10 11.818l-4.715 5.657a2 2 0 01-2.829 0L1.036 12.829a2 2 0 010-2.829L3.455 2.555z" />
                       </svg>
                     </button>
                   </div>
                 </div>
+               ))}
+                {/*  */}
               </div>
             </div>
           )}
 
-          {/* Analytics Section */}
-          {activeTab === "analytics" && (
-            <div className="p-6">
-              <div className="flex justify-between items-center mb-6">
-                <h2 className="text-2xl font-bold text-orange-400">Analytics</h2>
-                <div className="flex space-x-2">
-                  <button className="bg-gray-700/50 text-gray-300 px-3 py-1 rounded hover:bg-gray-600 transition-colors">
-                    Weekly
-                  </button>
-                  <button className="bg-gray-700/50 text-gray-300 px-3 py-1 rounded hover:bg-gray-600 transition-colors">
-                    Monthly
-                  </button>
-                </div>
-              </div>
-              
-              <div className="bg-gray-800/50 rounded-2xl p-6 border border-orange-500/20">
-                <div className="h-64 bg-gradient-to-br from-gray-700 to-gray-800 rounded-xl flex items-center justify-center text-gray-400">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6l2-2 2 2v6m3-3h-3m-3 0H6m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-              </div>
-            </div>
-          )}
+          
+   
         </div>
       </div>
     </div>
