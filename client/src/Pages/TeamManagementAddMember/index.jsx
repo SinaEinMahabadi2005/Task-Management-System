@@ -64,6 +64,7 @@ export default function TeamManagementAddMember() {
       });
 
       const dataOne = await resOne.json();
+      console.log(dataOne)
       if (!dataOne.success)
         throw new Error(dataOne.message || "Failed to add member");
 

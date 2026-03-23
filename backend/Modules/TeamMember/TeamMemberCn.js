@@ -1,5 +1,6 @@
 import ApiFeatures, { catchAsync, HandleERROR } from "vanta-api";
 import TeamMember from "./TeamMemberMd.js";
+import Team from "../Team/TeamMd.js";
 export const getAllTeamMember = catchAsync(async (req, res, next) => {
   const feature = new ApiFeatures(TeamMember, req.query, req.role)
     .addManualFilters()
@@ -38,11 +39,28 @@ export const updateTeamMember = catchAsync(async (req, res, next) => {
 });
 
 export const createTeamMember = catchAsync(async (req, res, next) => {
-  const teamMember = await TeamMember.create(req.body);
+  const team = await Team.findById(req.body.teamId);
+  let checkRole = "member";
+  if (req.body.userId.toString() == team.createdBy.toString()) {
+    checkRole = "director";
+  }
+  const findBefore = await TeamMember.findOne({
+    userId: req.body.userId,
+    teamId: req.body.teamId,
+  });
+  let teamMember;
+  if (findBefore) {
+    teamMember = "user before exist";
+  } else {
+    teamMember = await TeamMember.create({ ...req.body, role: checkRole });
+  }
+
   return res.status(200).json({
     success: true,
-    message: "teamMember create successfully",
-    data: teamMember,
+    message: findBefore
+      ? "user before exist"
+      : "teamMember create successfully",
+    data: findBefore ? [] : teamMember,
   });
 });
 export const removeTeamMember = catchAsync(async (req, res, next) => {

@@ -14,7 +14,7 @@ const teamMemberSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["team_admin", "member"],
+      enum: ["director", "member"],
       default: "member",
     },
   },
