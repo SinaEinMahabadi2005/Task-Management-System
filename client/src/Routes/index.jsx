@@ -12,6 +12,7 @@ import TaskDetails from "../Pages/TaskDetails";
 import TeamsManagementCreate from "../Pages/TeamsManagementCreate";
 import TeamsManagementEdit from "../Pages/TeamsManagementEdit";
 import TeamManagementAddMember from "../Pages/TeamManagementAddMember";
+import EditProfile from "../Pages/EditProfile";
 
 const router = createBrowserRouter([
   {
@@ -68,6 +69,10 @@ const router = createBrowserRouter([
       {
         path: "/team-add/:id",
         element: <TeamManagementAddMember />,
+      },
+      {
+        path: "/profile-edit",
+        element: <EditProfile />,
       },
    
     ],

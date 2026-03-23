@@ -32,6 +32,8 @@ export const updateUser = catchAsync(async (req, res, next) => {
     );
   }
   const { name = null, email = null, role = null } = req.body;
+  const {file}=req
+  console.log(file)
   const user = await User.findById(id);
   if (
     id.toString() != req.userId.toString() &&
@@ -47,6 +49,7 @@ export const updateUser = catchAsync(async (req, res, next) => {
   }
   user.name = name || user.name;
   user.email = email || user.email;
+  user.profilePic=file?.filename || user.profilePic
   await user.save();
   return res.status(200).json({
     success: true,

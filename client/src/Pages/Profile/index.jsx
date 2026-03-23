@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Profile() {
+  const navigate=useNavigate()
   const main = JSON.parse(localStorage.getItem("user"));
   const [user, setUser] = useState();
+ 
   useEffect(() => {
     (async () => {
       try {
@@ -52,19 +55,19 @@ export default function Profile() {
                 <img
                   src={`${import.meta.env.VITE_FILE_URL}${user.profilePic}`}
                   alt={user.name}
-                  className="w-32 h-32 rounded-full translate-x-6"
+                  className="w-32 h-32 mx-auto rounded-full "
                 />
               ) : (
-                <div className="w-32 h-32 rounded-full translate-x-6 bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center mb-6 border-4 border-gray-800 shadow-xl">
+                <div className="w-32 h-32 rounded-full mx-auto  bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center mb-6 border-4 border-gray-800 shadow-xl">
                   <span className="text-white text-4xl font-bold">
                     {user?.name?.charAt(0) || "U"}
                   </span>
                 </div>
               )}
-              <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-orange-600">
+              <h2 className="text-3xl mx-auto font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-orange-600">
                 {user?.name || "User"}
               </h2>
-              <p className="text-gray-300 mt-2 ">
+              <p className="text-gray-300 mt-2 mx-auto ">
                 {user?.email || "user@example.com"}
               </p>
             </div>
@@ -151,7 +154,7 @@ export default function Profile() {
 
             {/* Action Buttons */}
             <div className="flex justify-center space-x-4 mt-8">
-              <button className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-3 rounded-xl font-bold hover:from-orange-600 hover:to-orange-700 transition-all duration-300 shadow-orange-500/30">
+              <button onClick={()=>navigate("/profile-edit")} className="bg-gradient-to-r cursor-pointer from-orange-500 to-orange-600 text-white px-6 py-3 rounded-xl font-bold hover:from-orange-600 hover:to-orange-700 transition-all duration-300 shadow-orange-500/30">
                 Edit Profile
               </button>
               <button className="bg-transparent border-2 border-orange-500 text-orange-400 px-6 py-3 rounded-xl font-bold hover:bg-orange-500/10 transition-all duration-300">
