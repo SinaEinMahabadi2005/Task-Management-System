@@ -39,13 +39,13 @@ const router = createBrowserRouter([
             path: "/profile",
             element: <Profile />,
           },
-         
-        ],
-      },
-      {
+          {
         path: "/teams-management",
         element: <TeamsManagement />,
       },
+        ],
+      },
+      
       {
         path: "/team-details/:id",
         element: <TeamDetails />,

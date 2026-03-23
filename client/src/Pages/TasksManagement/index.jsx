@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 
 export default function TasksManagement() {
   const user = JSON.parse(localStorage.getItem("user"));
-  const id = user._id;
+  const id = user?._id;
   const [tasks, setTasks] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);

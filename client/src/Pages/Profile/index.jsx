@@ -160,6 +160,9 @@ export default function Profile() {
               <button className="bg-transparent border-2 border-orange-500 text-orange-400 px-6 py-3 rounded-xl font-bold hover:bg-orange-500/10 transition-all duration-300">
                 Change Password
               </button>
+              <button onClick={()=>{localStorage.removeItem("token") ,localStorage.removeItem("user") , location.reload()}} className="bg-transparent border-2 border-red-500 text-red-400 cursor-pointer px-6 py-3 rounded-xl font-bold hover:bg-orange-500/10 transition-all duration-300">
+                Log Out
+              </button>
             </div>
           </div>
         </div>

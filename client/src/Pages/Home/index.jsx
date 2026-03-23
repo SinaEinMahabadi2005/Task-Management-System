@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 export default function Home() {
   const [activeTab, setActiveTab] = useState("tasks");
   const navigate = useNavigate();
-  const id = JSON.parse(localStorage.getItem("user"))._id;
+  const id = JSON.parse(localStorage.getItem("user"))?._id;
 
   const [tasks, setTasks] = useState([]);
   const [task, setTask] = useState([]);
@@ -40,7 +40,7 @@ export default function Home() {
   }, []);
   const stats = [
     { title: "Tasks", value: task?.count, icon: "📋", color: "orange-400" },
-    { title: "Teams", value: team?.length, icon: "👥", color: "orange-500" },
+    { title: "Teams", value: team?.length ?team?.length:"0" , icon: "👥", color: "orange-500" },
     {
       title: "Active Users",
       value: user?.count,

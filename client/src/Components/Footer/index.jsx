@@ -29,7 +29,7 @@ export default function Footer() {
   }
 
   return (
-    <div className="fixed top-0 left-0 right-0   p-4 z-50   border-orange-500/20">
+    <div className="fixed top-0 left-[70%] right-0   p-4 z-150  border-orange-500/20 px-7">
       <div className="container mx-auto flex justify-end items-center space-x-6">
         <div className="flex items-center space-x-4">
           <div className="relative">
