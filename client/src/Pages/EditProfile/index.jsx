@@ -73,7 +73,7 @@ export default function EditProfile() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black to-gray-900 p-4 md:p-8">
+    <div className="min-h-screen bg-gradient-to-br from-black to-black p-4 md:p-8">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-orange-600 mb-4">
@@ -84,7 +84,7 @@ export default function EditProfile() {
           </p>
         </div>
 
-        <div className="bg-gradient-to-br from-gray-800/50 to-gray-900/30 backdrop-blur-xl rounded-3xl border border-orange-500/20 overflow-hidden shadow-2xl">
+        <div className="bg-gradient-to-br from-black to-gray-900/30 backdrop-blur-xl rounded-3xl border border-orange-500/20 overflow-hidden shadow-2xl">
           {isLoading ? (
             <div className="flex justify-center items-center min-h-[300px]">
               <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500"></div>

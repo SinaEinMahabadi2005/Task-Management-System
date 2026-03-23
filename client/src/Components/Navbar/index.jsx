@@ -2,7 +2,7 @@ import { Link } from "react-router-dom"
 
 export default function Navbar() {
   return (
-    <div className="fixed right-0 top-0 h-full bg-gradient-to-b from-black to-black backdrop-blur-xl flex flex-col items-end justify-center space-y-8 p-8 shadow-2xl z-50 transition-all duration-700">
+    <div className=" w-[25%] h-[100vh] fixed right-0 top-0   bg-gradient-to-b from-black to-black backdrop-blur-xl flex flex-col items-end justify-center space-y-8 p-8 shadow-2xl z-50 transition-all duration-700">
       <h1 className="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-orange-600 mb-4 text-right tracking-wider">
         Task Management System
       </h1>

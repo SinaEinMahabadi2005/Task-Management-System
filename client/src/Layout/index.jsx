@@ -7,13 +7,13 @@ import { Box } from "@mui/material";
 
 export default function Layout() {
   return (
-    <>
+    <div className="flex flex-row justify-center items-center">
    
       <Navbar />
-      <Box component={"main"} maxWidth={"80vw"}  >
+      <main className="w-[75%] mr-[25%]  "  >
         <Outlet />
-      </Box>
+      </main>
        <Footer/>
-    </>
+    </div>
   );
 }
