@@ -17,7 +17,7 @@ const userShema = new mongoose.Schema({
   password:{
     type:String ,
      required: [true, "password is required"],
-     match:[/^(?=.[A-Z])(?=.[a-z])(?=.*\d).{8,}$/,"invalid password"]
+    //  match:[/^(?=.[A-Z])(?=.[a-z])(?=.*\d).{8,}$/,"invalid password"]
   } ,
   role:{
     type:String ,

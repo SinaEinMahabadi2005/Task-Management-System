@@ -18,3 +18,90 @@
 .active{
     opacity: 1;
 }
+.change-password-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black ;
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  padding: 20px;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.92);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 500px;
+  padding: 40px;
+  transition: all 0.4s ease;
+}
+
+.card-title {
+  text-align: center;
+  color: #ff8800;
+  margin-bottom: 30px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-group {
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color:  #ff8800;
+  font-size: 14px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 2px solid  #ff8800;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+  color: #333;
+}
+
+.form-group input:focus {
+  border-color: #ff8800;
+  box-shadow: 0 0 0 4px rgba(74, 108, 247, 0.2);
+  outline: none;
+}
+
+.submit-btn {
+  background: linear-gradient(to right,  #ff8800, #2c3e50);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  width: 100%;
+  margin-top: 10px;
+  box-shadow: 0 4px 15px rgba(74, 108, 247, 0.4);
+}
+
+.submit-btn:hover {
+  background: linear-gradient(to right,  #ff8800, #1a2a6c);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 108, 247, 0.5);
+}
+
+

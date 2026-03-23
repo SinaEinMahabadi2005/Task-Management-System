@@ -60,7 +60,7 @@ export const updateUser = catchAsync(async (req, res, next) => {
 
 export const changePassword = catchAsync(async (req, res, next) => {
   const { oldPassword, newPassword } = req.body;
-  if (!password || !newPassword) {
+  if (!oldPassword || !newPassword) {
     return next(new HandleERROR("Password and new password is required", 400));
   }
   const user = await User.findById(req.userId);
@@ -68,7 +68,8 @@ export const changePassword = catchAsync(async (req, res, next) => {
   if (!checkPassword) {
     return next(new HandleERROR("old password incorrect", 400));
   }
-  user.password = newPassword;
+  const newP=bcrypt.hashSync(newPassword,10)
+  user.password = newP;
   await user.save();
   return res.status(200).json({
     success: true,

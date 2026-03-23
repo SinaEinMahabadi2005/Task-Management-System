@@ -214,7 +214,7 @@ export default function TasksManagement() {
           <div className="space-y-6">{items}</div>
         )}
       </div>
-      <div className="fixed notif top-6 right-6 max-w-md w-full bg-gradient-to-r from-orange-500/30 to-orange-600/40 backdrop-blur-xl text-white rounded-xl shadow-2xl border border-orange-500/50 p-4 flex items-center justify-between animate-fade-in animate-duration-500 z-50 transition-opacity duration-300">
+      <div className="fixed notif top-6 right-6 max-w-md w-full -translate-x-3 bg-gradient-to-r  from-orange-500/30 to-orange-600/40 backdrop-blur-xl text-white rounded-xl shadow-2xl border border-orange-500/50 p-4 flex items-center justify-between animate-fade-in animate-duration-500 z-50 transition-opacity duration-300">
         <div className="flex items-center space-x-3">
           <div className="bg-orange-500/50 rounded-full p-2">
             <svg

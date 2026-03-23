@@ -157,7 +157,7 @@ export default function Profile() {
               <button onClick={()=>navigate("/profile-edit")} className="bg-gradient-to-r cursor-pointer from-orange-500 to-orange-600 text-white px-6 py-3 rounded-xl font-bold hover:from-orange-600 hover:to-orange-700 transition-all duration-300 shadow-orange-500/30">
                 Edit Profile
               </button>
-              <button className="bg-transparent border-2 border-orange-500 text-orange-400 px-6 py-3 rounded-xl font-bold hover:bg-orange-500/10 transition-all duration-300">
+              <button onClick={()=>navigate("/change-password")} className="bg-transparent border-2 border-orange-500 text-orange-400 px-6 py-3 rounded-xl font-bold hover:bg-orange-500/10 transition-all duration-300">
                 Change Password
               </button>
               <button onClick={()=>{localStorage.removeItem("token") ,localStorage.removeItem("user") , location.reload()}} className="bg-transparent border-2 border-red-500 text-red-400 cursor-pointer px-6 py-3 rounded-xl font-bold hover:bg-orange-500/10 transition-all duration-300">

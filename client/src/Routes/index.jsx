@@ -13,6 +13,7 @@ import TeamsManagementCreate from "../Pages/TeamsManagementCreate";
 import TeamsManagementEdit from "../Pages/TeamsManagementEdit";
 import TeamManagementAddMember from "../Pages/TeamManagementAddMember";
 import EditProfile from "../Pages/EditProfile";
+import ChangePassword from "../Pages/ChangePassword";
 
 const router = createBrowserRouter([
   {
@@ -73,6 +74,10 @@ const router = createBrowserRouter([
       {
         path: "/profile-edit",
         element: <EditProfile />,
+      },
+      {
+        path: "/change-password",
+        element: <ChangePassword />,
       },
    
     ],
